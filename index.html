@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NordicBuild — Ремонт квартир під ключ у Києві</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+    <script src="./script.js" defer></script>
+</head>
+<body>
+
+    <!-- Шапка сайту -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#top" class="brand">
+                <span class="brand-badge">NB</span>
+                <span>NordicBuild</span>
+            </a>
+
+            <nav class="nav-desktop">
+                <a href="#packages" class="nav-link">Пакети</a>
+                <a href="#calculator" class="nav-link">Калькулятор</a>
+                <a href="#portfolio" class="nav-link">Проєкти</a>
+                <a href="#faq" class="nav-link">Питання</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="#order" class="header-cta">Замовити замір</a>
+                <button id="menuToggle" type="button" aria-label="Відкрити меню" class="burger-btn">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="mobile-menu is-hidden">
+            <a href="#packages" class="mobile-link">Пакети</a>
+            <a href="#calculator" class="mobile-link">Калькулятор</a>
+            <a href="#portfolio" class="mobile-link">Проєкти</a>
+            <a href="#faq" class="mobile-link">Питання</a>
+            <a href="#order" class="mobile-link mobile-link-accent">Замовити замір &rarr;</a>
+        </div>
+    </header>
+
+    <!-- Перший екран -->
+    <section id="top" class="hero">
+        <img src="./images/hero.jpg" alt="Сучасний інтер'єр вітальні після ремонту" class="hero-bg">
+        <div class="hero-overlay"></div>
+        <div class="container hero-inner">
+            <div class="hero-content">
+                <span class="hero-pill">Фіксовані кошторис і терміни за договором</span>
+                <h1 class="hero-title">Ремонт квартир під ключ із прозорим бюджетом</h1>
+                <p class="hero-text">
+                    Проєктування, чорнові та чистові роботи, комплектація матеріалами й гарантія 3 роки. Розрахуйте попередню вартість вашого ремонту за 30 секунд.
+                </p>
+                <div class="hero-actions">
+                    <a href="#calculator" class="btn btn-accent">Розрахувати вартість</a>
+                    <a href="#portfolio" class="btn btn-glass">Дивитись реалізовані об'єкти</a>
+                </div>
+            </div>
+
+            <div class="hero-stats">
+                <div>
+                    <div class="stat-val">140+</div>
+                    <div class="stat-label">зданих квартир</div>
+                </div>
+                <div>
+                    <div class="stat-val">3 роки</div>
+                    <div class="stat-label">офіційної гарантії</div>
+                </div>
+                <div>
+                    <div class="stat-val">0 &#8372;</div>
+                    <div class="stat-label">виїзд на замір</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Формати ремонту -->
+    <section id="packages" class="section container">
+        <div class="section-head">
+            <h2 class="section-title">Формати ремонту</h2>
+            <p class="section-subtitle">Оберіть пакет, щоб переглянути перелік робіт, орієнтовні терміни та ставку за квадратний метр.</p>
+        </div>
+
+        <div class="tabs-row" id="packageTabs">
+            <button type="button" data-pkg="cosmetic" class="tab-btn is-active">Косметичний</button>
+            <button type="button" data-pkg="capital" class="tab-btn">Капітальний</button>
+            <button type="button" data-pkg="design" class="tab-btn">Дизайнерський</button>
+        </div>
+
+        <div class="pkg-card">
+            <div class="pkg-info">
+                <div class="pkg-title-row">
+                    <h3 id="pkgTitle" class="pkg-title">Косметичний ремонт</h3>
+                    <span id="pkgTerm" class="pkg-term">від 3 тижнів</span>
+                </div>
+                <p id="pkgDesc" class="pkg-desc"></p>
+                <ul id="pkgList" class="pkg-list"></ul>
+            </div>
+
+            <div class="pkg-price-box">
+                <div class="pkg-price-label">Вартість робіт</div>
+                <div id="pkgPrice" class="pkg-price-val">4 200 &#8372;/м&sup2;</div>
+                <a href="#calculator" id="applyPkgBtn" class="btn btn-accent btn-full">Підставити в калькулятор</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Калькулятор -->
+    <section id="calculator" class="calc-section">
+        <div class="container">
+            <div class="section-head">
+                <h2 class="section-title section-title-light">Калькулятор вартості ремонту</h2>
+                <p class="section-subtitle section-subtitle-light">Налаштуйте параметри квартири — кошторис і термін оновлюються миттєво.</p>
+            </div>
+
+            <div class="calc-grid">
+                <div class="calc-controls">
+                    <!-- Площа -->
+                    <div class="calc-block">
+                        <div class="area-head">
+                            <label for="areaRange" class="calc-label">Площа квартири</label>
+                            <div class="area-input-wrap">
+                                <input id="areaInput" type="number" min="20" max="200" value="52" class="area-num">
+                                <span class="area-unit">м&sup2;</span>
+                            </div>
+                        </div>
+                        <input id="areaRange" type="range" min="20" max="200" value="52" class="area-slider">
+                        <div class="area-scale">
+                            <span>20 м&sup2;</span>
+                            <span>110 м&sup2;</span>
+                            <span>200 м&sup2;</span>
+                        </div>
+                    </div>
+
+                    <!-- Тип житла -->
+                    <div class="calc-block">
+                        <span class="calc-label">Тип житла</span>
+                        <div class="prop-grid" id="propGroup">
+                            <button type="button" data-prop="new" class="prop-btn is-active">Новобудова</button>
+                            <button type="button" data-prop="old" class="prop-btn">Вторинний фонд (+15%)</button>
+                        </div>
+                    </div>
+
+                    <!-- Пакет -->
+                    <div class="calc-block">
+                        <label for="calcPkg" class="calc-label">Пакет робіт</label>
+                        <select id="calcPkg" class="calc-select">
+                            <option value="4200">Косметичний — 4 200 &#8372;/м&sup2;</option>
+                            <option value="7500" selected>Капітальний — 7 500 &#8372;/м&sup2;</option>
+                            <option value="11200">Дизайнерський — 11 200 &#8372;/м&sup2;</option>
+                        </select>
+                    </div>
+
+                    <!-- Додаткові опції -->
+                    <div class="calc-block">
+                        <span class="calc-label">Додаткові опції</span>
+                        <div class="options-grid">
+                            <label class="option-item">
+                                <input type="checkbox" id="optDesign" class="option-check">
+                                <span>Дизайн-проєкт (+950 &#8372;/м&sup2;)</span>
+                            </label>
+                            <label class="option-item">
+                                <input type="checkbox" id="optFloor" class="option-check">
+                                <span>Тепла підлога (+18 000 &#8372;)</span>
+                            </label>
+                            <label class="option-item">
+                                <input type="checkbox" id="optMaterials" class="option-check">
+                                <span>Чорнові матеріали (+35%)</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Результат -->
+                <div class="calc-summary">
+                    <div class="summary-kicker">Попередній кошторис</div>
+                    <div id="totalCost" class="summary-total">390 000 &#8372;</div>
+                    <p id="costPerSqm" class="summary-per-sqm">Орієнтовно 7 500 &#8372; за м&sup2;</p>
+
+                    <div class="summary-rows">
+                        <div class="summary-row">
+                            <span>Базові роботи</span>
+                            <strong id="baseCostOut">390 000 &#8372;</strong>
+                        </div>
+                        <div class="summary-row">
+                            <span>Додаткові опції</span>
+                            <strong id="extraCostOut">0 &#8372;</strong>
+                        </div>
+                        <div class="summary-row">
+                            <span>Орієнтовний термін</span>
+                            <strong id="estTimeOut" class="summary-term">8 тижнів</strong>
+                        </div>
+                    </div>
+
+                    <button id="sendEstimateBtn" type="button" class="btn btn-accent btn-full">
+                        Закріпити розрахунок у заявці
+                    </button>
+                    <p class="summary-note">Точну суму інженер фіксує після безкоштовного заміру.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Портфоліо -->
+    <section id="portfolio" class="section container">
+        <div class="portfolio-head">
+            <div>
+                <h2 class="section-title">Реалізовані об'єкти</h2>
+                <p class="section-subtitle">Приклади завершених ремонтів із реальними площами та бюджетами.</p>
+            </div>
+            <div class="filter-row" id="portfolioFilters">
+                <button type="button" data-filter="all" class="filter-btn is-active">Усі</button>
+                <button type="button" data-filter="studio" class="filter-btn">Студії</button>
+                <button type="button" data-filter="1room" class="filter-btn">1-кімнатні</button>
+                <button type="button" data-filter="2room" class="filter-btn">2-кімнатні</button>
+            </div>
+        </div>
+
+        <div id="portfolioGrid" class="projects-grid"></div>
+    </section>
+
+    <!-- Часті питання -->
+    <section id="faq" class="faq-section">
+        <div class="container faq-wrap">
+            <h2 class="section-title faq-title">Часті питання</h2>
+            <div class="faq-list" id="faqList"></div>
+        </div>
+    </section>
+
+    <!-- Замовлення заміру -->
+    <section id="order" class="section container order-wrap">
+        <div class="order-box">
+            <div class="order-head">
+                <h2 class="section-title">Замовити безкоштовний замір</h2>
+                <p class="section-subtitle">Залиште контакти — інженер приїде на об'єкт, проведе заміри та складе детальний кошторис.</p>
+            </div>
+
+            <form id="leadForm" class="order-form">
+                <div class="field">
+                    <label for="leadName" class="field-label">Ваше ім'я</label>
+                    <input id="leadName" type="text" required placeholder="Дмитро Мельник" class="field-input">
+                </div>
+                <div class="field">
+                    <label for="leadPhone" class="field-label">Телефон</label>
+                    <input id="leadPhone" type="tel" required placeholder="+38 (067) 510-22-40" class="field-input">
+                </div>
+                <div class="field field-wide">
+                    <label for="leadComment" class="field-label">Коментар або розрахунок</label>
+                    <textarea id="leadComment" rows="3" placeholder="Наприклад: 2-кімнатна квартира в ЖК «Файна Таун», цікавить капітальний ремонт під ключ..." class="field-input field-textarea"></textarea>
+                </div>
+                <div class="order-footer">
+                    <button type="submit" class="btn btn-dark">Надіслати заявку</button>
+                    <span id="formStatus" class="status-ok is-hidden"></span>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Підвал -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div>
+                <div class="footer-brand">NordicBuild &mdash; Студія ремонту квартир</div>
+                <p class="footer-note">м. Київ, вул. Антоновича, 72 &bull; Пн&ndash;Сб: 09:00&ndash;19:00</p>
+            </div>
+            <div class="footer-contacts">
+                <a href="tel:+380675102240" class="footer-link">+38 (067) 510-22-40</a>
+                <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="footer-link">Instagram</a>
+                <a href="https://t.me/" target="_blank" rel="noopener noreferrer" class="footer-link">Telegram</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
